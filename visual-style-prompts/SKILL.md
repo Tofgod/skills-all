@@ -1,6 +1,6 @@
 ---
 name: visual-style-prompts
-description: 为图片和视频提示词撰写视觉风格描述。适用于选择画风、配色、构图和镜头成像，或根据参考图延续画面表现。覆盖写实摄影、动画、插画、手工媒介与胶片等视觉风格，提供可组合的生图和生视频写法及示例。
+description: 为图片和视频提示词撰写视觉风格描述。适用于选择画风、配色、构图和镜头成像，或根据参考图延续画面表现。覆盖写实摄影、动画、游戏渲染、插画、手工媒介与胶片等视觉风格，提供可组合的生图和生视频写法及示例。
 ---
 
 # 视觉风格提示词
@@ -32,6 +32,7 @@ description: 为图片和视频提示词撰写视觉风格描述。适用于选�
 - [电影写实](references/cinematic-realism.md) · 自然表演、有来源的光线与真实材质。
 - [古装写实](references/period-chinese-realism.md) · 时代场景、服装结构与使用痕迹。
 - [3D 国漫](references/chinese-3d-animation.md) · 风格化角色、立体造型、材质与光照。
+- [3A 游戏风格](references/aaa-game.md) · 高精度三维资产、物理材质、场景光照和实机或过场的呈现方式。
 - [二维赛璐珞](references/cel-animation.md) · 轮廓线、色块、清晰的阴影分区。
 - [水墨国风](references/ink-wash.md) · 笔触、墨色浓淡、留白与空间层次。
 - [赛博朋克](references/cyberpunk.md) · 夜间人工光、反射和工业材质。
