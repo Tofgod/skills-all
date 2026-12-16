@@ -1,15 +1,20 @@
+# 可编辑 Word 文档
 
+`create_word` 接受 `name` 和按阅读顺序排列的 `sections`。每节至少有 `title`、`body`、`imageId`、`rows` 中一项。实际顺序为标题、图片、正文、表格。要在表后解释，另开一节只写正文。沿用现成版式时查附件与模板说明。
 
-## 组织正文
+## 从内容确定结构
 
-先明确收件人要做的决定。报告首段给结论和限制，方案说明目标、可执行步骤、责任与验收，纪要分开记录决议、待办和未决事项。用短标题表达本节论点。数据与推断分段，引用靠近相应段落。保留原文中有约束力的措辞、编号和例外。
+- 报告在开头说明判断、依据和限制。方案交代目标、执行条件和验收办法。会议纪要分清决议、待办和未决问题，只有来源明确才写责任人和日期。
+- 将需要进目录的标题写入 `title`。首节不带编号的总标题省略 `style.level`，后续一级章用 1，子节用 2，最深 6 级。有标题才设置级别。避免把普通列表写成独立的章节标题。
+- 正文按换行分段，空行会被忽略。用原生表格对齐数据。来源紧跟有关判断，写出完整 HTTP(S) 地址，正文和表格可形成链接。无需把 Markdown 语法写进普通段落。
 
-## 排版和生成
+## 排版
 
-- 新作调用 create_word，传 name 和有序 sections。每节至少有 title、body、rows、imageId 一项。正文以换行分段，枚举和编号用清晰文本，避免在正文放 Markdown 分隔符或用空格对齐。
-- 标题用 style.level 1 至 6，必须同时有 title。连续分级，短文节制使用目录。仅首节 style 可写 header、footer（各最多 180 字）、pageNumbers 和 toc。目录可在 Word 更新域，页码可能随阅读环境变化。
-- 确立一套字号与留白。可从正文 size 11、titleSize 16、lineSpacing 1.5、after 8 起步，每节显式复用。字体用 font，正文与标题颜色用 color、titleColor，格式 #RRGGBB。indent 为首行缩进磅数，pageBreak 用于重要新章。不要用空行撑页。
-- 表格 rows 使用等长二维数组，首行写列名与单位。过宽时按主题拆表，重复标识列。图片用 catalog_document_images 返回的真实 imageId，必要时用 view_document_image 核对，style.imageWidth 为像素。图注交代对象、时间、来源。
-- 套用 DOCX 时用 read_document_layout 找到 templateId、slot 和 usage。fill_document_template 的 format 为 docx，templatePages 按返回的槽名填写，Word 省略 source。复杂域、批注、修订和精确浮动定位不可承诺保留。
+| 范围 | 建议 |
+| --- | --- |
+| 全文，仅首段首节的 `style` | A4 默认上 24、下左右各 20 毫米。`margins` 的 `top/bottom` 用 18–35、`left/right` 用 12–35 的整数毫米。`header` 和 `footer` 各最多 180 字。按需开启 `pageNumbers`。`firstPageHeader=false` 隐藏首页页眉，省略时与总标题相同的页眉会自动隐藏。 |
+| 目录 | 长文可在首节 `style.toc=true`，确保有标题。生成预填目录和 Word 目录域，页码需要时在 Word 更新域。短报告减少过场，直接呈现结论。 |
+| 每节 | 推荐先试 `size=11` 磅、`lineSpacing=1.4` 倍、`after=6` 磅，标题随层级变化。`titleSize` 可单设。`align` 选 left、center、right 或 justify。`indent` 为首行缩进磅数，`font` 为字体名，`color` 和 `titleColor` 用 #RRGGBB，后者也影响表头底色，需和白字拉开对比。节样式按需重复填写。 |
+| 版面 | 重要新章需要独立起页时才设 `pageBreak=true`。配图用真实 `imageId`，`style.imageWidth` 限制最大宽度，单位像素，范围 32–580。 |
 
-核对标题层级、编号引用、表格总计、责任人与日期来源。没有用户依据的负责人和期限保留待定。
+`rows` 首行为表头，列名含单位。单节最多 2000 行、每行 1–100 列。宽表按主题拆开，重复关键标识列。检查跨页表头、编号和正文引用。复杂批注、修订、浮动对象或精确页数需结合实际阅读器复核。

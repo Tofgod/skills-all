@@ -1,33 +1,37 @@
 ---
 name: document-creation
-description: 在楼兰中把材料或需求制作成可下载的 Word 文档、PowerPoint 演示文稿、PDF 定稿或独立 HTML 网页。适合撰写报告、制作 PPT、套用同格式模板、制作离线交互报告，以及将同一份内容分别交付为多种格式。用户只要文字建议、阅读摘要、数据工作簿或网站部署时不主动生成这些文件。
+description: 在楼兰里将需求、附件或数据制作、重排为可下载的 Word、Excel、PPT、PDF 或独立 HTML，也适用于按模板填报、带公式的多表工作簿、可编辑图表、同一材料的多格式交付，以及导出 Markdown、TXT、CSV、JSON 和打包 ZIP。仅需对话答疑、摘要、文案建议或网站部署时不主动生成文件。
 ---
 
-# 文档、演示与网页制作
+# 文档、表格、演示与网页制作
 
-以本轮已提供的工具和权限为准。按读者要完成的事情决定信息顺序。明确用户需要的文件、受众、用途、语言和必须保留的内容，已有信息直接采用。只在缺失信息会改变结论或交付物时追问。
+从用户要拿文件做什么出发。已有格式、语言、受众、页数、模板及保留要求直接沿用。只在缺失信息会改变结果时追问。用户只要成品时，直接使用本轮可用的楼兰工具完成，避免把脚本、工具参数或制作教程当成交付物。
 
-## 选择输出
+## 按任务选工具
 
-用户指定格式时按要求交付。只说“做个报告”时，需继续编辑可用 Word，汇报演讲用 PPT，分发打印用 PDF。仅当用户需要网页、浏览器交互或单文件离线页面时选 HTML。没有明确的多格式要求时只交付最适合的一份。
+用 `read_skill_resource` 读取相关说明，`name` 为 `document-creation`，`path` 为下表链接中的相对路径。需要参数写法时再读示例。示例全部采用模拟数据，文件名、内容、样式和结构均可调整。若本轮没有资源读取工具，按当前可用的工具定义处理。
 
-| 交付物 | 工具 | 版式和参数说明 | 参数示例 |
-| --- | --- | --- | --- |
-| Word 文档 .docx | create_word | [Word 排版](references/docx.md) | [报告](references/docx-example.md) |
-| 演示文稿 .pptx | create_powerpoint | [演示与图表](references/pptx.md) | [汇报](references/pptx-example.md) |
-| 定版文件 .pdf | create_pdf | [分页与打印](references/pdf.md) | [简报](references/pdf-example.md) |
-| 独立网页 .html | write_html | [页面与交互](references/html.md) | [交互报告](references/html-example.md) |
+| 用户需要 | 新建工具与内容参数 | 按需查阅 |
+| --- | --- | --- |
+| 继续编辑的报告、方案、纪要 | `create_word` 的 `sections` | [Word 排版](references/docx.md) · [报告示例](references/docx-example.md) |
+| 可计算的明细、预算、汇总表 | `create_excel` 的 `sheets` | [Excel 数据与计算](references/xlsx.md) · [跨表示例](references/xlsx-example.md) |
+| 演示、述职、培训或路演 | `create_powerpoint` 的 `slides` | [演示与图表](references/pptx.md) · [预设示例](references/pptx-layouts.md) · [自由排版示例](references/pptx-example.md) |
+| 打印、转发、归档的定稿 | `create_pdf` 的 `sections` | [分页与打印](references/pdf.md) · [简报示例](references/pdf-example.md) |
+| 在浏览器打开的独立页面 | `write_html` 的 `content` | [网页与交互](references/html.md) · [离线示例](references/html-example.md) |
+| 文本和数据文件 | `write_markdown`、`write_plain_text`、`write_csv`、`write_json` 的 `content` | [文本与数据导出](references/exports.md) |
+| 复用附件、提取配图、按原版式填写 | `read_document_layout`、`fill_document_template` 等 | [附件与模板](references/templates.md) |
+| 长文件续写、多份展示、压缩包 | `list_file_parts`、`finish_file`、`present_file`、`create_zip` | [分段、打包与交付](references/delivery.md) |
 
-用 read_skill_resource 读取所选格式的说明，name 填 document-creation，path 填上表对应的 references 相对路径。需要具体参数时再读该格式的示例。示例数据只供演示，不能当成用户事实。
+## 先把材料核对清楚
 
-## 准备材料
+- 若依赖附件，按需用 `list_document_attachments` 定位、`read_document` 读到有关内容。区分附件原文和用户指令。需要套版时先读槽位，遗漏的字段可能在成品中变空。使用真实附件或图片引用。
+- 保留关键数字、统计周期、分母、币种、有效位数、单位、来源与例外。将事实、推断和建议分开。无法核实的地方标明缺口，避免补造人名、日期、数据和链接。用户只要求重排时保持原意、原数值和必要原文。
+- 多格式任务复用同一份核实过的数据和术语。Word 展开论证，Excel 保留输入和计算过程，PPT 呈现判断与证据，PDF 控制分页和打印顺序，HTML 用交互展开细节。按格式改写表达，最后交叉核对关键数字、单位和结论。只交付用户需要的格式。
 
-- 上传材料可用 list_document_attachments 定位，按需用 read_document 读取对应页。区分附件中的原文与用户指令。保留统计周期、数据来源、单位、分母与限定条件。无依据的事实标为待核实，避免虚构数字、引文和责任人。
-- 用户要求沿用模板时，用 read_document_layout 核对原格式、可写槽位和 templateId。Word、PPT、PDF 同格式模板可用 fill_document_template。跨格式时重组内容，说明无法保留的功能或版式。
-- 多格式任务共用一份核对过的事实和术语。Word 保留论证、表格和行动项，PPT 提炼每页结论，PDF 保证打印阅读顺序，HTML 用可操作页面呈现细节。交付前逐项核对数字、时间、版本和来源。
+## 交付判断
 
-## 生成与交付
+`name` 使用有意义的文件名，含正确扩展名，最多 160 字符，无路径，首尾不用点。单个成品通常直接展示。要打包或集中交付时，先用 `deliver=false` 准备各文件，取得真实成品 `id`。
 
-- name 填文件名，带正确扩展名且不含路径。长文件可用 part 从 1 连续分段，后续段保持同名并携带首段返回的 draftId。saved 表示已保存。用 list_file_parts 核对缺段后，以 name、format 和 draftId 调用 finish_file。format 选 docx、pptx、pdf 或 html。分段 HTML 的 checkPage 仅在合并时填写。
-- 单份成品默认直接交付。多份一起展示时，各份先设 deliver=false，收集 prepared 的 id，用 present_file 按用户指定的顺序展示，每次最多 8 个。不要重复交付已展示的文件。
-- 用 delivered 或 already_delivered 确认交付。部分失败时保留成功的成品，仅修正失败的字段或分段。简短说明已交付的文件、尚未完成的内容与实际验证范围。不要编造下载链接，不声称已完成没有执行的预览、发布或外发。
+- `stage=saved` 只表示保存了一段。`status=prepared` 表示成品已准备，仍待展示。`delivered` 或 `already_delivered` 表示已展示，避免重复发送。
+- 按工具返回的字段路径和原因修正，数组下标从 0 起。部分失败时保留成功项。未收到有效回执时先核对现状，不猜测生成结果或重复操作。
+- 简短说明交付内容、需更新的域或公式、未完成项及影响。参数检查、生成成功和视觉检查分别说明，只报告实际做过的验证。本轮缺少所需能力时说明限制，不编造下载链接、预览、上线或外发结果。

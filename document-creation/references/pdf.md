@@ -1,13 +1,20 @@
+# A4 PDF 定稿
 
+常规报告直接用 `create_pdf`。提供 `name` 和有序 `sections`，每节至少含 `title`、`imageId`、`body`、`rows` 中一项，同节按此顺序排版。用段落、标题、表格表达结构。需要在表格后追加分析时，新开一节写 `body`。
 
-## 选择表达和版式
+## 让内容自然分页
 
-确认用途、读者、版本、纸张方向与必须保留的图表。短简报先写结论、证据和建议，长报告将口径、明细和来源分层。打印用图在灰度下也要有文字或符号区别。每个图表旁写清指标、单位、统计周期和出处，避免仅依靠颜色解释异常。
+- 把整篇报告作为连续内容组织。简报首页可放总标题、时间范围、关键判断与证据，正文从剩余空间继续。避免将每条资讯、每个小节或一段摘要强制另起一页。只有用户要求或独立附录等确有必要时才用 `style.pageBreak=true`。不插入空段撑页。
+- A4 常规起点为 `"margins":{"top":24,"bottom":20,"left":20,"right":20}`，在首段首节的 `style` 内设置。上下各 18–35 毫米，左右各 12–35 毫米，均用整数。整篇 `orientation` 默认 `portrait`，确有宽表才考虑 `landscape`。整份文件固定一个方向。
+- `header`、`footer`、`firstPageHeader`、`pageNumbers` 同样只放首节。页眉页脚各限单行 100 字，与总标题重合时首页自动隐藏页眉。可设 `firstPageHeader=false` 让首屏只出现一次标题。建议长报告启用页码和总页数，避免在页脚文字里再写页码。
+- 首节无编号总标题省略 `level`，后续章节用有意义的 `title` 配 `style.level` 1–6 生成分级书签。正文换行分段。先试正文 `size=11` 磅、`lineSpacing=1.55` 倍、`after=6` 磅，`titleSize` 随层级变化。按节设置，避免给 PDF 传 Word 的字体、颜色、目录域或对齐字段。
 
-- 常规报告调用 create_pdf，传 name 与 sections，按阅读顺序组织 title、body、rows 或 imageId，每节至少一项。title 生成书签，使用有意义且可区分的章节名。正文换行分段。表格、配图和文字分节放置时，说明与对象相邻。
-- 全文统一 A4。首节 style 可设 orientation 为 portrait 或 landscape，header 和 footer 为各不超过 100 字的单行文字，pageNumbers 为布尔值。宽表优先精简列名和单位，再考虑横向。后续重点章节用 style.pageBreak 另起一页。
-- rows 首行为表头，列数一致。短表头便于续页重排，超过 8 列会分组。把大表主动拆成带同一标识列的子表。长备注移至正文，保留行号。配图可从 catalog_document_images 获取 imageId，必要时先用 view_document_image 确认清晰度和内容。
-- 已指定 PDF 版式时，用 read_document_layout 取得 templateId 与可写区域。fill_document_template 传 format 为 pdf，templatePages 的 source 从 1 起，按 slot、usage 填写。检查新文案能否放进原区域，不声称已安全涂黑、签章或满足 PDF/A。
-- 只有必须使用网页样式且本轮提供 html_to_pdf 时才走打印流程。让 write_html 生成自包含的打印稿，设置 checkPage=true、deliver=false。用 prepared 成品的 id 和输出 name 调用 html_to_pdf，布局用 @page 和 @media print。打印功能不可用时说明限制，未经确认不声称保留网页原貌。
+## 图表与来源
 
-交付前检查书签命名、重复表头、统计总数、正文和附录引用。无法实际查看输出页面时，避免保证确切页数或无裁剪。
+- 表格首行是表头，保留单位和周期。超过 8 列会按列分组。需要跨组对照时主动分表并重复对象名称或编号。长备注改用带行号的正文。正文和表格内使用完整 HTTP(S) 地址，来源行紧接相关段落。
+- 图片使用可用的 `imageId`。图注写出单位、对象和出处，颜色以外保留文字或符号。大图前留意剩余空间，必要时调整图文顺序。总页数最多 300。
+- 能看渲染结果时检查首尾页、章节衔接、表格续页、长链接、页脚和异常空白。大片留白先排查强制换页、不可拆内容、过长标题和大图，再调行距。不能看时只说明做过的内容和参数检查。
+
+## 特殊版式
+
+原 PDF 换字或换图，按模板槽位重建。只有用户需要网页打印样式且本轮提供 `html_to_pdf` 时，才用自包含 HTML 加 `@page`、`@media print`。用 `write_html` 或 `finish_file` 生成完整 HTML，可设 `checkPage=true` 和 `deliver=false`。将真实 HTML 成品 `id` 和 PDF 文件名 `name` 传给 `html_to_pdf`，不能传源码、附件或草稿 ID。源文件和输出各最多 24 MiB。打印工具缺席时，用原生 PDF 重排能满足的内容，并说明网页样式差异。

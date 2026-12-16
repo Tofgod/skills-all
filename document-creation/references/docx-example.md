@@ -15,10 +15,16 @@
         "size": 11,
         "lineSpacing": 1.5,
         "after": 8,
-        "level": 1,
         "header": "增长研究 · 方案评审",
         "footer": "模拟数据，仅供演示",
-        "pageNumbers": true
+        "pageNumbers": true,
+        "margins": {
+          "top": 24,
+          "bottom": 20,
+          "left": 20,
+          "right": 20
+        },
+        "firstPageHeader": false
       }
     },
     {
@@ -50,7 +56,7 @@
         "size": 11,
         "lineSpacing": 1.5,
         "after": 8,
-        "level": 2
+        "level": 1
       }
     },
     {
@@ -80,9 +86,11 @@
         "size": 11,
         "lineSpacing": 1.5,
         "after": 8,
-        "level": 2
+        "level": 1
       }
     }
   ]
 }
 ```
+
+首节使用无编号总标题，后续章节使用一级标题。页边距和页眉只设一次，短报告按内容连续排版。
