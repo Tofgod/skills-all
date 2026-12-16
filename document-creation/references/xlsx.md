@@ -1,6 +1,6 @@
 # Excel 工作簿
 
-用 `create_excel` 传 `name` 和 `sheets`，每项对应一张表，可含 `title`、`body`、`rows`、`imageId`、`style`。复用模板要另走 `fill_document_template`。如果用户要能改动输入并自动联动，优先新建带公式的工作簿，保留原附件。
+用 `create_excel` 传 `name` 和 `sheets`，每项对应一张表，可含 `title`、`body`、`rows`、`imageId`、`chart`、`style`。复用模板要另走 `fill_document_template`。如果用户要能改动输入并自动联动，优先新建带公式的工作簿，保留原附件。
 
 ## 建表与数据类型
 
@@ -9,6 +9,10 @@
 - 金额、数量、比率写 JSON 数字。前导零、证件号、订单号和长编号用字符串。超过 15 位有效数字会按文本保存。布尔值可直接传。数值与单位分开，保留输入精度，到展示或业务规定的环节再舍入。
 - `style.numberFormats` 按列顺序填 `general`、`integer`、`decimal`、`percent` 或 `date`，数量不超过列数。13% 写 `0.13`。日期列用正确的 Excel 日期序列值，无法确认时可保留 ISO 日期文字并采用 general。显示格式不会把文字转换成数值。
 - 明细表可设 `freezeHeader=true` 和 `autoFilter=true`，放在该表的 `style` 内。筛选至少需要一条数据。尽量避免将合计混入可筛选明细。若本表含 `imageId`，图片占前 13 行，随后 `body` 每行占 A 列一行，再写表头。公式行号须按实际位置计算。
+
+## 联动图表
+
+用 `sheets[].chart` 随表创建图表。省略 `rows` 时用图表数据生成表。提供 `rows` 时直接引用整表数据，省略图表内的数据字段，首行系列名、首列分类，其余列须是数值或即时算出的数值。图表输入限制比普通工作表严格，详见[图表与数据绑定](charts.md)。
 
 ## 公式与核验
 

@@ -1,6 +1,6 @@
 # 可编辑 Word 文档
 
-`create_word` 接受 `name` 和按阅读顺序排列的 `sections`。每节至少有 `title`、`body`、`imageId`、`rows` 中一项。实际顺序为标题、图片、正文、表格。要在表后解释，另开一节只写正文。沿用现成版式时查附件与模板说明。
+`create_word` 接受 `name` 和按阅读顺序排列的 `sections`。每节至少有 `title`、`body`、`imageId`、`chart`、`rows` 中一项。实际顺序为标题、图片、正文、图表、表格。可编辑图表用 `sections[].chart`，含内嵌数据，见[图表与数据绑定](charts.md)。要在表后解释，另开一节只写正文。沿用现成版式时查附件与模板说明。
 
 ## 从内容确定结构
 

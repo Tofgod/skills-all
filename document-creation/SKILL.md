@@ -1,6 +1,6 @@
 ---
 name: document-creation
-description: 在楼兰里将需求、附件或数据制作、重排为可下载的 Word、Excel、PPT、PDF 或独立 HTML，也适用于按模板填报、带公式的多表工作簿、可编辑图表、同一材料的多格式交付，以及导出 Markdown、TXT、CSV、JSON 和打包 ZIP。仅需对话答疑、摘要、文案建议或网站部署时不主动生成文件。
+description: 在楼兰里将需求、附件或数据制作、重排为可下载的 Word、Excel、PPT、PDF 或独立 HTML，也适用于按模板填报、带公式的多表工作簿、可编辑图表、PDF 矢量图表、网页 SVG、同一材料的多格式交付，以及导出 Markdown、TXT、CSV、JSON 和打包 ZIP。仅需对话答疑、摘要、文案建议或网站部署时不主动生成文件。
 ---
 
 # 文档、表格、演示与网页制作
@@ -18,6 +18,7 @@ description: 在楼兰里将需求、附件或数据制作、重排为可下载�
 | 演示、述职、培训或路演 | `create_powerpoint` 的 `slides` | [演示与图表](references/pptx.md) · [预设示例](references/pptx-layouts.md) · [自由排版示例](references/pptx-example.md) |
 | 打印、转发、归档的定稿 | `create_pdf` 的 `sections` | [分页与打印](references/pdf.md) · [简报示例](references/pdf-example.md) |
 | 在浏览器打开的独立页面 | `write_html` 的 `content` | [网页与交互](references/html.md) · [离线示例](references/html-example.md) |
+| 用数据绘图、跨格式复用 | Word、PDF、PPT、Excel 的 `chart` 或 HTML 的 `charts` | [图表与数据绑定](references/charts.md) |
 | 文本和数据文件 | `write_markdown`、`write_plain_text`、`write_csv`、`write_json` 的 `content` | [文本与数据导出](references/exports.md) |
 | 复用附件、提取配图、按原版式填写 | `read_document_layout`、`fill_document_template` 等 | [附件与模板](references/templates.md) |
 | 长文件续写、多份展示、压缩包 | `list_file_parts`、`finish_file`、`present_file`、`create_zip` | [分段、打包与交付](references/delivery.md) |
